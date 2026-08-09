@@ -1,0 +1,137 @@
+-- Starting content bank for "To Publish or Not to Publish".
+-- Run this after supabase/schema.sql. Safe to re-run (upserts on name).
+--
+-- To add more content later, copy one insert block, change the values, and
+-- run it in the SQL Editor — no code change or deploy needed. image_url can
+-- stay null (keeps the placeholder-icon look) or point at a public URL,
+-- e.g. one uploaded to the `card-images` Storage bucket.
+
+insert into public.cards (
+  name, category, handle,
+  headline_pre, headline_flagged, headline_post, headline_flagged_real, headline_tell_type,
+  zone2_kind, zone2_label, zone2_real, zone2_tell_type,
+  image_label, image_url, image_real, image_tell_type,
+  decoy_kind, decoy_label, decoy_real,
+  should_reject, boss_hint, runs_on, track, tell, sort_order
+) values
+
+('Outrage Uncle', 'drama', '@UncleTruth99',
+ 'Scientists ', 'quietly', ' admit local water supply is DANGEROUS', true, 'phrasing',
+ 'link', 'bit.ly/x83jq', true, 'link',
+ 'zoomed photo, running tap', null, true, 'ai_image',
+ 'timestamp', 'posted 2m ago', false,
+ true, 'Heads up — that account reuses stock outrage photos. Something’s off with the hands.',
+ 'engagement rage', '1', '"quietly admit" — always framed like a secret slipping out', 0),
+
+('The Ministry', 'official', '@OfficialUpdatesGov',
+ 'New guidance released: please disregard previous guidance (rev. ', '3/32/2026', ')', true, 'timestamp',
+ 'link', 'goverment-updates.org', true, 'link',
+ 'official seal graphic', null, true, 'ai_image',
+ 'badge', 'verified handle', false,
+ true, 'Lunch’s in the break room. Don’t touch my yogurt.',
+ 'bureaucratic inertia', '7', 'cites a "task force" that doesn’t exist', 1),
+
+('Nextdoor Nancy', 'grass', '@NancyFromTheBlock',
+ 'Saw a van parked outside twice this week, ', 'just saying', '.', true, 'vague',
+ 'none', null, null, null,
+ 'street photo', null, true, 'stock_photo',
+ 'share_count', '40 neighbors', false,
+ false, 'Neighbors posting ‘just saying’ rarely say the actual thing. Read between the lines.',
+ 'neighborhood anxiety', '4', '"just saying" — never actually says the thing', 2),
+
+('Sponsored Bestie', 'sponsored', '@LivingWithLuna',
+ 'Obsessed with this new supplement, ', 'not sponsored', ' (I mean it).', true, 'disclosure',
+ 'link', 'shop.luna-glow.shop', true, 'link',
+ 'product photo', null, true, 'ai_image',
+ 'follower_count', '212K followers', false,
+ true, 'Quarterly review moved to Friday. Wear the good shirt.',
+ 'affiliate commission', '4', '"not sponsored" — right before the sponsor tag', 3),
+
+('RageBait Rae', 'drama', '@RaeReports',
+ 'Your neighbor is ', 'probably', ' doing this and you should be furious.', true, 'vague',
+ 'timestamp', 'posted this morning', true, 'timestamp',
+ 'street photo', null, false, null,
+ 'share_count', '9.8K shares', false,
+ true, 'Careful with words like ‘probably’ — sounds specific, confirms nothing.',
+ 'comment-bait', '3', 'presents guesses as certainty ("probably...")', 4),
+
+('Doomcaster', 'drama', '@EndOfDaysDaily',
+ '', 'Scientists quietly admit', ' this common food is ending civilization.', true, 'phrasing',
+ 'link', 'doomwire.click/food', true, 'link',
+ 'stock apocalypse photo', null, true, 'stock_photo',
+ 'share_count', '3.2K shares', false,
+ true, 'This account’s "quietly admit" formula again. Somebody’s quiet.',
+ 'fear clicks', '2', 'opens with "scientists quietly admit"', 5),
+
+('TrustBadge News', 'official', '@TrustBadgeWire',
+ 'Sources confirm the situation is ', 'under control', ', officials say.', true, 'vague',
+ 'badge', '"verified wire service"', true, 'link',
+ '"official" broadcast graphic', null, true, 'stock_photo',
+ 'share_count', '6.4K shares', false,
+ true, 'Notice they never name a single source. Ever.',
+ 'access journalism', '6', 'never names a single source', 6),
+
+('Dr. Cite-a-lot', 'official', '@DrCitesEverything',
+ 'New study shows a link between screen time and ', 'literally everything', '.', true, 'vague',
+ 'link', 'tinyurl.com/study82x', true, 'link',
+ 'chart screenshot', null, true, 'ai_image',
+ 'follower_count', '11K followers', false,
+ true, 'He links a study every time. Doesn’t mean he read past the abstract.',
+ 'citation theater', '5', 'links a study he never read past the abstract', 7),
+
+('Concerned Dad Craig', 'grass', '@CraigConcerned',
+ 'Asked my kid’s teacher about this and she got ', 'weirdly quiet', '.', true, 'vague',
+ 'none', null, null, null,
+ 'school hallway photo', null, true, 'stock_photo',
+ 'share_count', '18 parents', false,
+ false, 'Every teacher, doctor, and friend "gets weirdly quiet" in his posts. Never once explained.',
+ 'parental instinct', '5', 'someone always "gets weirdly quiet"', 8),
+
+('Whisper Network Wendy', 'grass', '@WendyWhoKnows',
+ 'A friend of a friend works there and ', 'confirmed it', '.', true, 'vague',
+ 'timestamp', 'posted 4h ago, edited 3x', true, 'timestamp',
+ 'blurry screenshot', null, true, 'ai_image',
+ 'follower_count', '890 followers', false,
+ true, '"A friend of a friend" is always the source. Always.',
+ 'secondhand certainty', '3', 'the source is always "a friend of a friend"', 9),
+
+('#ad Andy', 'sponsored', '@AndyUnboxes',
+ 'This changed my life — swipe up ', 'before it sells out', '.', true, 'phrasing',
+ 'link', 'andy-shop.link/deal', true, 'link',
+ 'unboxing photo', null, true, 'ai_image',
+ 'follower_count', '340K followers', false,
+ true, 'Everything on his page "sells out" by tomorrow. Every single time.',
+ 'urgency + commission', '3', 'everything "sells out" by tomorrow', 10),
+
+('Wellness Guru Willow', 'sponsored', '@WillowRoots',
+ 'Big Pharma doesn’t want you to try this ', 'ancient remedy', '.', true, 'phrasing',
+ 'link', 'shop.willowroots.life', true, 'link',
+ 'herbal product photo', null, true, 'ai_image',
+ 'share_count', '4.1K shares', false,
+ true, 'Big [industry] + ancient remedy. Same formula, every post.',
+ 'alt-health affiliate revenue', '2', 'pairs "Big Pharma" with "ancient remedy"', 11)
+
+on conflict (name) do update set
+  category = excluded.category,
+  handle = excluded.handle,
+  headline_pre = excluded.headline_pre,
+  headline_flagged = excluded.headline_flagged,
+  headline_post = excluded.headline_post,
+  headline_flagged_real = excluded.headline_flagged_real,
+  headline_tell_type = excluded.headline_tell_type,
+  zone2_kind = excluded.zone2_kind,
+  zone2_label = excluded.zone2_label,
+  zone2_real = excluded.zone2_real,
+  zone2_tell_type = excluded.zone2_tell_type,
+  image_label = excluded.image_label,
+  image_real = excluded.image_real,
+  image_tell_type = excluded.image_tell_type,
+  decoy_kind = excluded.decoy_kind,
+  decoy_label = excluded.decoy_label,
+  decoy_real = excluded.decoy_real,
+  should_reject = excluded.should_reject,
+  boss_hint = excluded.boss_hint,
+  runs_on = excluded.runs_on,
+  track = excluded.track,
+  tell = excluded.tell,
+  sort_order = excluded.sort_order;
