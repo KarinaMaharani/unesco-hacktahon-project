@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { ensureProfile } from "@/lib/supabase/ensureProfile";
 import { FALLBACK_ARCHETYPES } from "@/lib/game/data";
 import { StartRunButton } from "@/components/home/StartRunButton";
 
@@ -17,9 +18,9 @@ export default async function HomePage() {
   const cardTotal = activeCardCount || FALLBACK_ARCHETYPES.length;
 
   if (user && !user.is_anonymous) {
-    const [{ data: progress }, { data: profile }] = await Promise.all([
+    const [{ data: progress }, profile] = await Promise.all([
       supabase.from("game_progress").select("discovered, best_runs").eq("user_id", user.id).maybeSingle(),
-      supabase.from("profiles").select("username, is_admin").eq("id", user.id).maybeSingle(),
+      ensureProfile(supabase, user.id, user.email),
     ]);
     displayName = profile?.username ?? user.email ?? null;
     isAdmin = !!profile?.is_admin;

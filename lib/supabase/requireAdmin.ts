@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "./server";
+import { ensureProfile } from "./ensureProfile";
 
 /** Server-side guard for /admin/* pages. Redirects non-admins away. Call at
  * the top of an admin page/layout — RLS backs this up independently (the
@@ -12,7 +13,7 @@ export async function requireAdmin() {
 
   if (!user) redirect("/login");
 
-  const { data: profile } = await supabase.from("profiles").select("is_admin, username").eq("id", user.id).maybeSingle();
+  const profile = await ensureProfile(supabase, user.id, user.email);
 
   if (!profile?.is_admin) redirect("/");
 
